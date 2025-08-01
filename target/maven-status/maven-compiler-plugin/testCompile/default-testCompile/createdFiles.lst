@@ -1,0 +1,8 @@
+com\juaracoding\apitest\models\Group.class
+com\juaracoding\apitest\PlanTest.class
+com\juaracoding\apitest\AppTest.class
+com\juaracoding\apitest\services\GroupService.class
+com\juaracoding\apitest\services\PlanServices.class
+com\juaracoding\apitest\GroupTest.class
+com\juaracoding\apitest\models\Plan.class
+com\juaracoding\apitest\GrupItemTest.class

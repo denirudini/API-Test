@@ -1,0 +1,50 @@
+package com.juaracoding.apitest.services;
+
+import org.testng.annotations.BeforeTest;
+
+import com.juaracoding.apitest.models.Group;
+
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+
+public class PlanServices {
+  private RequestSpecification requestSpecification;
+  private Response response;
+  private Group group;
+  private final String BASE_URL = "http://127.0.0.1:8000";
+
+  public PlanServices() {
+    RestAssured.baseURI = BASE_URL;
+    requestSpecification = RestAssured.given();
+    group = new Group();
+  }
+
+  public Group all(String token) {
+    requestSpecification.header("Authorization", token);
+    response = requestSpecification.get("/Budgets/Plans/");
+    group.setResponse(response);
+    group.setJsonString();
+    return group;
+  }
+
+  public void create() {
+  }
+
+   public Group get(String token, int id) {
+    requestSpecification.header("Authorization", token);
+    response = requestSpecification.get("/Budgets/Plans/" + id + "/");
+    group.setResponse(response);
+    group.setJsonString();
+    return group;
+  }
+
+  public void get(int id) {
+  }
+
+  public void update(int id) {
+  }
+
+  public void remove(int id) {
+  }
+}
